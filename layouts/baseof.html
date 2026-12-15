@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1115">
+  {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{ $description := .Description | default (.Summary | plainify | truncate 155) | default site.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "images/profile.jpg" | absURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" href="/post/index.xml" title="Saeed Aghdam">
+  <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/"><img src="/mark.svg" width="36" height="36" alt="">{{ site.Title }}</a>
+    <nav aria-label="Personal">
+      {{ range site.Menus.main }}<a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+      <a href="{{ site.Params.github }}">GitHub ↗</a>
+    </nav>
+  </header>
+  <div class="shell">
+    <aside>
+      <nav aria-label="Library">
+        <span class="label">Library</span>
+        {{ $all := where site.RegularPages "Section" "post" }}
+        <a href="/post/" {{ if or .IsHome (and .IsSection (eq .Section "post")) }}class="active"{{ end }}>
+          <svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zM7 9h10M7 14h10"/></svg>All posts <small>{{ len $all }}</small>
+        </a>
+        <a href="/archives/" {{ if eq .Layout "archives" }}aria-current="page"{{ end }}>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Archive
+        </a>
+        <a href="/search/" {{ if eq .Layout "search" }}aria-current="page"{{ end }}>
+          <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search
+        </a>
+        <a href="/projects/" {{ if eq .Layout "projects" }}aria-current="page"{{ end }}>
+          <svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2z"/></svg>Projects
+        </a>
+      </nav>
+      <nav class="topics" aria-label="Topics">
+        <a class="label" href="/tags/">Topics</a>
+        {{ range site.Taxonomies.tags.ByCount }}
+          <a href="{{ .Page.RelPermalink }}" {{ if eq $.RelPermalink .Page.RelPermalink }}aria-current="page"{{ end }}><span>#</span>{{ .Page.Title }}</a>
+        {{ end }}
+      </nav>
+    </aside>
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+      <footer><span>© {{ site.Title }}</span><a href="/imprint/">Imprint</a><a href="/post/index.xml">RSS ↗</a></footer>
+    </main>
+  </div>
+</body>
+</html>

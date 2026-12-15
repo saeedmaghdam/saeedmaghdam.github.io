@@ -2,7 +2,7 @@
 title: "Improve Creativity"
 date: 2023-07-25T19:17:11+02:00
 Description: ""
-Tags: []
+tags: [Creativity]
 Categories: []
 DisableComments: false
 ---

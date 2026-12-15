@@ -3,7 +3,7 @@
 title: "Class Diagram Relations"
 date: 2023-03-31T16:46:16+02:00
 Description: ""
-Tags: []
+tags: [Design]
 Categories: []
 DisableComments: false
 thumbnail: "/images/blog/class-diagram-relations/class-diagram-relations-thumbnail.JPG"

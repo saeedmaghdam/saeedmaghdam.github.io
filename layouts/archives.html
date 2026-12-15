@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <h1>Archive</h1>
+  {{ range (where site.RegularPages "Section" "post").GroupByDate "2006" }}
+    <h2 class="year">{{ .Key }}</h2>
+    {{ range .Pages }}{{ partial "row.html" . }}{{ end }}
+  {{ end }}
+{{ end }}

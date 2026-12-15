@@ -2,7 +2,7 @@
 title: "Manually Configuring Https for Local Development"
 date: 2023-06-17T19:09:14+02:00
 Description: ""
-Tags: []
+tags: [Security, Networking]
 Categories: []
 DisableComments: false
 ---

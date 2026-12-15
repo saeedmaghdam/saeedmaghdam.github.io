@@ -2,7 +2,7 @@
 title: "Load Certificates in Asp Net Core"
 date: 2023-08-14T00:57:33+02:00
 Description: ""
-Tags: []
+tags: [dotnet, Security]
 Categories: []
 DisableComments: false
 ---

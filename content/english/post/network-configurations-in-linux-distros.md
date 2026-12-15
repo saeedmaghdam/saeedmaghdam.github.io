@@ -2,7 +2,7 @@
 title: "Network Configurations in Linux Distros"
 date: 2024-09-01T11:46:47+02:00
 Description: ""
-Tags: []
+tags: [Linux, Networking]
 Categories: []
 DisableComments: false
 ---

@@ -1,0 +1,23 @@
+{{ define "main" }}
+  <article class="reader">
+    {{ if eq .Section "post" }}
+      <div class="meta">{{ .Date.Format "Jan 02, 2006" }} / {{ .ReadingTime }} min read</div>
+    {{ else if eq .Title "About" }}
+      <img class="portrait" src="/images/profile.jpg" width="116" height="116" alt="Saeed Aghdam">
+    {{ end }}
+    <h1>{{ .Title }}</h1>
+    <div class="links">{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .Title }}</a>{{ end }}</div>
+    {{ if gt (len .Fragments.Identifiers) 2 }}
+      <details><summary>On this page</summary>{{ .TableOfContents }}</details>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ if eq .Section "post" }}
+      <nav class="related" aria-label="Adjacent posts">
+        {{ with .PrevInSection }}<a href="{{ .RelPermalink }}"><span>← Older</span>{{ .Title }}</a>{{ end }}
+        {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>Newer →</span>{{ .Title }}</a>{{ end }}
+      </nav>
+    {{ else if eq .Title "About" }}
+      <div class="links"><a href="/projects/">Projects →</a><a href="{{ site.Params.linkedin }}">LinkedIn ↗</a><a href="/contact/">Contact →</a></div>
+    {{ end }}
+  </article>
+{{ end }}

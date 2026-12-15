@@ -1,0 +1,12 @@
+{{ define "main" }}
+  <h1>Contact</h1>
+  <p>Email <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> or find me on <a href="{{ site.Params.linkedin }}">LinkedIn ↗</a>.</p>
+  <form method="post" action="{{ site.Params.contactFormAction }}">
+    <label>Name<input name="username" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Message<textarea rows="6" name="message" required></textarea></label>
+    <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+    <button class="button">Send message ↗</button>
+    <p class="note">Messages are delivered via Formspree.</p>
+  </form>
+{{ end }}

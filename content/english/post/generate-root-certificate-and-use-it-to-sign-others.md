@@ -2,7 +2,7 @@
 title: "Generate Root Certificate and Use It to Sign Others"
 date: 2023-08-16T07:38:08+02:00
 Description: ""
-Tags: []
+tags: [Security]
 Categories: []
 DisableComments: false
 ---

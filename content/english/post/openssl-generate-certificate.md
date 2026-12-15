@@ -2,7 +2,7 @@
 title: "Openssl Generate Certificate"
 date: 2023-06-16T14:20:17+02:00
 Description: ""
-Tags: []
+tags: [Security]
 Categories: []
 DisableComments: false
 ---

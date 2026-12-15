@@ -2,7 +2,7 @@
 title: "Passing Metadata Fields to Arguments in Kubernetes Yaml Files"
 date: 2023-04-18T16:46:51+02:00
 Description: ""
-Tags: []
+tags: [Kubernetes]
 Categories: []
 DisableComments: false
 ---

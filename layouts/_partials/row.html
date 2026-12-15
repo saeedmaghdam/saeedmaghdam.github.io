@@ -1,0 +1,6 @@
+<a class="row" href="{{ .RelPermalink }}">
+  <span>{{ with .GetTerms "tags" }}{{ (index . 0).Title }}{{ else }}Notes{{ end }}</span>
+  <b>{{ .Title }}</b>
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+  <i aria-hidden="true">↗</i>
+</a>

@@ -1,8 +1,5 @@
-# Legal Disclosure
+---
+title: Imprint
+---
 
-Information in accordance with the applicable law
-
-Jane Doe\
-Anatole Street 10\
-2016 GoHugo\
-Germany
+I’m Saeed Aghdam, the author of aghdam.nl. For questions about the site or its content, [email me](mailto:saeed@aghdam.nl).

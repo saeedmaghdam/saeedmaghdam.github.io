@@ -2,7 +2,7 @@
 title: "Sample Nginx With Self Signed Https Protocol"
 date: 2023-08-14T00:03:12+02:00
 Description: ""
-Tags: []
+tags: [Networking, Security]
 Categories: []
 DisableComments: false
 ---

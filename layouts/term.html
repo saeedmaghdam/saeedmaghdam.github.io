@@ -1,0 +1,4 @@
+{{ define "main" }}
+  <h1><strong>#</strong> {{ .Title }}</h1>
+  {{ partial "writing.html" (dict "heading" "Writing" "posts" .RegularPages.ByDate.Reverse) }}
+{{ end }}

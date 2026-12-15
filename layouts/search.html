@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>Search</h1>
+  <label id="query" hidden>Search by title, topic or article text
+    <input type="search" autocomplete="off" placeholder="Try Linux or HTTPS">
+  </label>
+  <p role="status" id="count"></p>
+  {{ $posts := (where site.RegularPages "Section" "post").ByDate.Reverse }}
+  {{ range $posts }}
+    <div data-search="{{ range .GetTerms "tags" }}{{ .Title }} {{ end }} {{ .Plain }}">{{ partial "row.html" . }}</div>
+  {{ end }}
+{{ end }}

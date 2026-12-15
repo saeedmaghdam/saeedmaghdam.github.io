@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{ $posts := (where site.RegularPages "Section" "post").ByDate.Reverse }}
+  {{ range first 1 $posts }}
+    <article class="feature">
+      <svg id="mesh" aria-hidden="true" viewBox="0 0 466 370"></svg>
+      <div class="meta"><strong>● Latest post</strong> / {{ .Date.Format "Jan 02, 2006" }}</div>
+      <h1>{{ .Title }}</h1>
+      <a class="button" href="{{ .RelPermalink }}">Read article <span>↗</span></a>
+    </article>
+  {{ end }}
+  {{ if gt (len $posts) 1 }}
+    {{ partial "writing.html" (dict "heading" "More writing" "posts" (after 1 $posts)) }}
+  {{ end }}
+{{ end }}

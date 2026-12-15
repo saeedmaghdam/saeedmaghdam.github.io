@@ -1,0 +1,11 @@
+{{ define "main" }}
+  <h1>Projects</h1>
+  {{ range .Params.projects }}
+    <article class="project">
+      <div class="meta">{{ .platform }}</div>
+      <h2>{{ .name }}</h2>
+      <p>{{ .summary }}</p>
+      <a href="/{{ lower .name }}/privacy/">Privacy policy →</a>
+    </article>
+  {{ end }}
+{{ end }}

@@ -1,0 +1,8 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ range .Pages }}
+    <a class="row" href="{{ .RelPermalink }}"><span>{{ len .RegularPages }}</span><b>{{ .Title }}</b>↗</a>
+  {{ else }}
+    <p>Browse articles by <a href="/tags/">topic</a> or <a href="/archives/">year</a>.</p>
+  {{ end }}
+{{ end }}

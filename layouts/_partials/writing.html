@@ -1,0 +1,7 @@
+<div class="bar">
+  <h2>{{ .heading }}</h2>
+  <button type="button" id="sort" hidden>Newest first ↓</button>
+</div>
+<div id="posts">
+  {{ range .posts }}{{ partial "row.html" . }}{{ end }}
+</div>
