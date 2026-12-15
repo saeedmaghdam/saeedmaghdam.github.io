@@ -2,7 +2,6 @@ baseURL = "https://aghdam.nl"
 locale = "en-US"
 DefaultContentLanguage = "en"
 title = "Website of Saeed Aghdam"
-publishDir = "docs"
 
 # theme as hugo module
 # theme = "github.com/lxndrblz/anatole"

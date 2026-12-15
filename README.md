@@ -2,19 +2,19 @@
 
 ## Build the site
 
-The bundled Windows executable is Hugo `0.170.1`. Initialize the pinned Anatole theme before your first build:
+Install [Hugo Extended `0.170.1`](https://github.com/gohugoio/hugo/releases/tag/v0.170.1), the version used by CI. Initialize the pinned Anatole theme before your first build:
 
-```powershell
+```sh
 git submodule update --init
-.\hugo.exe --noBuildLock
+hugo --noBuildLock
 ```
 
-GitHub Pages publishes `docs/` from `main`. The custom domain comes from `static/CNAME`, which Hugo copies into `docs/`.
+Hugo writes the preview to `public/`. GitHub Actions builds pull requests and publishes `main` to GitHub Pages at `aghdam.nl`. The custom domain is configured in Pages settings and recorded in `static/CNAME`.
 
 ## Create and deploy a new post
 
-```powershell
-.\hugo.exe new content post/my-post.md
+```sh
+hugo new content post/my-post.md
 ```
 
-Edit the new post, build the site, and commit the source and generated `docs/` changes together. Push that commit to `main` to deploy.
+Edit the post and run `hugo server --noBuildLock` to preview it. Commit the source changes and push to `main` to deploy.
