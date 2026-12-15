@@ -1,0 +1,488 @@
+<!doctype html>
+<html
+  dir="ltr"
+  lang="en"
+  data-theme=""
+  
+    class="html theme--light"
+  
+><head>
+  <meta charset="utf-8" /><title>
+    
+      
+        Load Certificates in Asp Net Core |
+      Saeed Aghdam
+
+  </title>
+
+  <meta name="generator" content="Hugo 0.169.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="author" content="Saeed Aghdam" />
+  <meta
+    name="description"
+    content="Call me Saeed"
+  />
+  
+  
+        <link rel="stylesheet" href="/css/anatole.min.d1a2db4db62630dc690a91ef034ed2fbecab93af4a610b9b8966d9f96705289c.css" integrity="sha256-0aLbTbYmMNxpCpHvA07S&#43;&#43;yrk69KYQubiWbZ&#43;WcFKJw=" crossorigin="anonymous" />
+      
+  <link
+    rel="stylesheet"
+    href="/css/markupHighlight.min.f8ba48d3fd92c731701d9634494275b2f2bc2ad0bea19b438feb41b25052f83b.css"
+    integrity="sha256-&#43;LpI0/2SxzFwHZY0SUJ1svK8KtC&#43;oZtDj&#43;tBslBS&#43;Ds="
+    crossorigin="anonymous"
+    type="text/css"
+  />
+  
+  
+  <link
+    rel="stylesheet"
+    href="/fontawesome/css/fontawesome.min.f5bfda6063b63dee667171520cd2825388a326148518bf652e6aec551eb69454.css"
+    integrity="sha256-9b/aYGO2Pe5mcXFSDNKCU4ijJhSFGL9lLmrsVR62lFQ="
+    crossorigin="anonymous"
+    type="text/css"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/fontawesome/css/solid.min.4f793b4ad721632e8636e10409738194168b25fa39ef720755b51ae67cb1b998.css"
+    integrity="sha256-T3k7StchYy6GNuEECXOBlBaLJfo573IHVbUa5nyxuZg="
+    crossorigin="anonymous"
+    type="text/css"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/fontawesome/css/regular.min.fa1ba03fb68cef9351135e3d1ee65b5adf866c3b3c6e293132d1595c9443dd8c.css"
+    integrity="sha256-&#43;hugP7aM75NRE149HuZbWt&#43;GbDs8bikxMtFZXJRD3Yw="
+    crossorigin="anonymous"
+    type="text/css"
+  />
+  
+  <link
+    rel="stylesheet"
+    href="/fontawesome/css/brands.min.b5644e954c2e2420d560233b983da648c9df9daf82772e02d08221e046a4280d.css"
+    integrity="sha256-tWROlUwuJCDVYCM7mD2mSMnfna&#43;Cdy4C0IIh4EakKA0="
+    crossorigin="anonymous"
+    type="text/css"
+  />
+  
+  <link rel="shortcut icon" href="/favicons/favicon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png" />
+
+  <link rel="canonical" href="https://aghdam.nl/post/load-certificates-in-asp-net-core/" />
+  
+  
+  
+  
+  <script
+    type="text/javascript"
+    src="/js/anatole-header.min.f9132794301a01ff16550ed66763482bd848f62243d278f5e550229a158bfd32.js"
+    integrity="sha256-&#43;RMnlDAaAf8WVQ7WZ2NIK9hI9iJD0nj15VAimhWL/TI="
+    crossorigin="anonymous"
+  ></script>
+
+  
+    
+    
+    <script
+      type="text/javascript"
+      src="/js/anatole-theme-switcher.min.8724ddf9268dee451060f191961647573c7f592fbccc6d858746236b3f915813.js"
+      integrity="sha256-hyTd&#43;SaN7kUQYPGRlhZHVzx/WS&#43;8zG2Fh0Yjaz&#43;RWBM="
+      crossorigin="anonymous"
+    ></script>
+  
+
+  
+
+  
+
+  
+
+
+  
+  
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://aghdam.nl/images/site-feature-image.png">
+	<meta name="twitter:title" content="Load Certificates in Asp Net Core">
+	<meta name="twitter:description" content="Generate certificates Using process described at Sample nginx with a self-signed certificate Using following command (recommended): dotnet dev-certs https -ep server.pfx -p PASSWORD Load certificates in asp.net core application To convert your server’s certificate and private key files (server.crt and server.key) into a PFX (Personal Information Exchange) format, which is a format that combines both the certificate and the private key into a single file, you can use OpenSSL. Here’s how to do it:">
+
+
+
+  
+  <meta property="og:url" content="https://aghdam.nl/post/load-certificates-in-asp-net-core/">
+	<meta property="og:site_name" content="Saeed Aghdam">
+	<meta property="og:title" content="Load Certificates in Asp Net Core">
+	<meta property="og:description" content="Generate certificates Using process described at Sample nginx with a self-signed certificate Using following command (recommended): dotnet dev-certs https -ep server.pfx -p PASSWORD Load certificates in asp.net core application To convert your server’s certificate and private key files (server.crt and server.key) into a PFX (Personal Information Exchange) format, which is a format that combines both the certificate and the private key into a single file, you can use OpenSSL. Here’s how to do it:">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2023-08-14T00:57:33+02:00">
+		<meta property="article:modified_time" content="2023-08-14T00:57:33+02:00">
+		<meta property="og:image" content="https://aghdam.nl/images/site-feature-image.png">
+
+
+
+  
+  
+  <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "BlogPosting",
+        "articleSection": "post",
+        "name": "Load Certificates in Asp Net Core",
+        "headline": "Load Certificates in Asp Net Core",
+        "alternativeHeadline": "",
+        "description": "
+      
+        \u003ch2 id=\u0022generate-certificates\u0022\u003eGenerate certificates\u003c\/h2\u003e\n\u003col\u003e\n\u003cli\u003eUsing process described at \u003ca href=\u0022https:\/\/aghdam.nl\/post\/sample-nginx-with-self-signed-https-protocol\/\u0022\u003eSample nginx with a self-signed certificate\u003c\/a\u003e\u003c\/li\u003e\n\u003cli\u003eUsing following command (\u003cstrong\u003erecommended\u003c\/strong\u003e):\u003c\/li\u003e\n\u003c\/ol\u003e\n\u003cdiv class=\u0022highlight\u0022\u003e\u003cpre tabindex=\u00220\u0022 class=\u0022chroma\u0022\u003e\u003ccode class=\u0022language-sh\u0022 data-lang=\u0022sh\u0022\u003e\u003cspan class=\u0022line\u0022\u003e\u003cspan class=\u0022cl\u0022\u003edotnet dev-certs https -ep server.pfx -p PASSWORD\n\u003c\/span\u003e\u003c\/span\u003e\u003c\/code\u003e\u003c\/pre\u003e\u003c\/div\u003e\u003ch2 id=\u0022load-certificates-in-aspnet-core-application\u0022\u003eLoad certificates in asp.net core application\u003c\/h2\u003e\n\u003cp\u003eTo convert your server\u0026rsquo;s certificate and private key files (server.crt and server.key) into a PFX (Personal Information Exchange) format, which is a format that combines both the certificate and the private key into a single file, you can use OpenSSL. Here\u0026rsquo;s how to do it:\u003c\/p\u003e
+
+
+      
+
+
+    ",
+        "license": "",
+        
+        "inLanguage": "\"en-US\"",
+        "isFamilyFriendly": "true",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https:\/\/aghdam.nl\/post\/load-certificates-in-asp-net-core\/"
+        },
+        "author" : {
+            "@type": "Person",
+            "name": "Saeed Aghdam"
+        },
+        "creator" : {
+            "@type": "Person",
+            "name": "Saeed Aghdam"
+        },
+        "accountablePerson" : {
+            "@type": "Person",
+            "name": "Saeed Aghdam"
+        },
+        "copyrightHolder" : {
+            "@type": "Person",
+            "name": "Saeed Aghdam"
+        },
+        "dateCreated": "2023-08-14T00:57:33.00Z",
+        "datePublished": "2023-08-14T00:57:33.00Z",
+        "dateModified": "2023-08-14T00:57:33.00Z",
+        "publisher":{
+            "@type":"Organization",
+            "name": "Saeed Aghdam",
+            "url": "https://aghdam.nl/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https:\/\/aghdam.nl\/favicons\/favicon-32x32.png",
+                "width":"32",
+                "height":"32"
+            }
+        },
+        "image": 
+      [
+        
+        "https://aghdam.nl/images/site-feature-image.png"
+
+
+      
+      ]
+
+    ,
+        "url" : "https:\/\/aghdam.nl\/post\/load-certificates-in-asp-net-core\/",
+        "wordCount" : "330",
+        "genre" : [ ],
+        "keywords" : [ ]
+    }
+  </script>
+
+
+
+
+  
+  
+  
+</head>
+<body class="body">
+    <div class="wrapper">
+      <aside
+        
+          class="wrapper__sidebar"
+        
+      ><div class="sidebar">
+  <div
+    class="sidebar__content 
+      animated fadeInDown
+    "
+  >
+    <div class="sidebar__introduction">
+      <img
+        class="sidebar__introduction-profileimage"
+        src="/images/profile.jpg"
+        alt="profile picture"
+      />
+      
+        <div class="sidebar__introduction-title">
+          <a href="/">I&#39;m Saeed</a>
+        </div>
+      
+      <div class="sidebar__introduction-description">
+        <p>Call me Saeed</p>
+      </div>
+    </div>
+    <ul class="sidebar__list">
+      
+        <li class="sidebar__list-item">
+          <a
+            href="https://www.linkedin.com/in/saeedmaghdam/"
+            target="_blank"
+            rel="noopener me"
+            aria-label="Linkedin"
+            title="Linkedin"
+          >
+            <i class="fab fa-linkedin fa-2x" aria-hidden="true"></i>
+          </a>
+        </li>
+      
+        <li class="sidebar__list-item">
+          <a
+            href="https://github.com/saeedmaghdam"
+            target="_blank"
+            rel="noopener me"
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <i class="fab fa-github fa-2x" aria-hidden="true"></i>
+          </a>
+        </li>
+      
+        <li class="sidebar__list-item">
+          <a
+            href="mailto:saeed@aghdam.nl"
+            target="_blank"
+            rel="noopener me"
+            aria-label="e-mail"
+            title="e-mail"
+          >
+            <i class="fas fa-envelope fa-2x" aria-hidden="true"></i>
+          </a>
+        </li>
+      
+    </ul>
+  </div><footer class="footer footer__sidebar">
+  <ul
+    class="footer__list 
+      animated fadeInDown
+    "
+  >
+    <li class="footer__item">
+      &copy;
+      
+        Saeed Aghdam
+        2026
+      
+    </li>
+    
+  </ul>
+</footer>
+</div>
+</aside>
+      <main
+        
+          class="wrapper__main"
+        
+      >
+        <header class="header"><div
+  class="
+    animated fadeInDown
+  "
+>
+  <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+    <span aria-hidden="true" class="navbar-burger__line"></span>
+    <span aria-hidden="true" class="navbar-burger__line"></span>
+    <span aria-hidden="true" class="navbar-burger__line"></span>
+  </a>
+  <nav class="nav">
+    <ul class="nav__list" id="navMenu">
+      
+      
+        
+        
+          <li class="nav__list-item">
+            
+            <a
+              
+              href="/"
+              
+              title=""
+              >Home</a
+            >
+          </li>
+        
+
+      
+        
+        
+          <li class="nav__list-item">
+            
+            <a
+              
+              href="/post/"
+              
+              title=""
+              >Posts</a
+            >
+          </li>
+        
+
+      
+        
+        
+          <li class="nav__list-item">
+            
+            <a
+              
+              href="/about/"
+              
+              title=""
+              >About</a
+            >
+          </li>
+        
+
+      
+        
+        
+          <li class="nav__list-item">
+            
+            <a
+              
+              href="/contact/"
+              
+              title=""
+              >Contact</a
+            >
+          </li>
+        
+
+      
+    </ul>
+    <ul class="nav__list nav__list--end">
+      
+      
+        <li class="nav__list-item">
+          <div class="themeswitch">
+            <a title="Switch Theme">
+              <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
+            </a>
+          </div>
+        </li>
+      
+    </ul>
+  </nav>
+</div>
+</header>
+  <div
+    class="post 
+      animated fadeInDown
+    "
+  >
+    
+    <div class="post__content">
+      
+        <h1>Load Certificates in Asp Net Core</h1>
+      
+      
+        <ul class="post__meta">
+          <li class="post__meta-item">
+            <em class="fas fa-calendar-day post__meta-icon"></em>
+            <span class="post__meta-text"
+              >
+                
+                  14/8/2023
+                
+
+              
+            </span>
+          </li>
+          <li class="post__meta-item">
+            <em class="fas fa-stopwatch post__meta-icon"></em>
+            <span class="post__meta-text">2-minute read</span>
+          </li>
+        </ul>
+      <h2 id="generate-certificates">Generate certificates</h2>
+<ol>
+<li>Using process described at <a href="https://aghdam.nl/post/sample-nginx-with-self-signed-https-protocol/">Sample nginx with a self-signed certificate</a></li>
+<li>Using following command (<strong>recommended</strong>):</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">dotnet dev-certs https -ep server.pfx -p PASSWORD
+</span></span></code></pre></div><h2 id="load-certificates-in-aspnet-core-application">Load certificates in asp.net core application</h2>
+<p>To convert your server&rsquo;s certificate and private key files (server.crt and server.key) into a PFX (Personal Information Exchange) format, which is a format that combines both the certificate and the private key into a single file, you can use OpenSSL. Here&rsquo;s how to do it:</p>
+<ol>
+<li>Convert the Certificate and Private Key to PEM Format (if needed):</li>
+</ol>
+<p>If your server.crt and server.key files are not already in PEM format, you can convert them using the following commands:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">openssl x509 -in server.crt -outform PEM -out server.pem
+</span></span><span class="line"><span class="cl">openssl rsa -in server.key -outform PEM -out server_key.pem
+</span></span></code></pre></div><p>These commands will create server.pem (converted certificate) and server_key.pem (converted private key) files.</p>
+<ol start="2">
+<li>Combine the Certificate and Private Key into a PFX File:</li>
+</ol>
+<p>Now that you have the certificate and private key in PEM format, you can combine them into a PFX file using the following command:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">openssl</span> <span class="n">pkcs12</span> <span class="o">-</span><span class="k">export</span> <span class="o">-</span><span class="n">out</span> <span class="n">server</span><span class="o">.</span><span class="n">pfx</span> <span class="o">-</span><span class="n">inkey</span> <span class="n">server_key</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="ow">in</span> <span class="n">server</span><span class="o">.</span><span class="n">pem</span>
+</span></span></code></pre></div><p>This command will prompt you to set a password for the PFX file. Make sure to remember this password, as you&rsquo;ll need it when using the PFX file later.</p>
+<p>After running these commands, you should have a server.pfx file that contains both the certificate and private key in a single file. This PFX file can be used in various server setups, such as importing it into web servers like IIS, Apache, or nginx, or using it in other applications that require the combined certificate and private key.</p>
+<p>Remember to keep the PFX file secure, as it contains sensitive information. Additionally, ensure that you follow best practices for managing certificates and keys, such as securely storing them and regularly renewing them as needed.</p>
+<ol start="3">
+<li>Load the certificate from asp.net core:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-cs" data-lang="cs"><span class="line"><span class="cl">    <span class="n">builder</span><span class="p">.</span><span class="n">WebHost</span><span class="p">.</span><span class="n">ConfigureKestrel</span><span class="p">((</span><span class="n">context</span><span class="p">,</span> <span class="n">serverOptions</span><span class="p">)</span> <span class="p">=&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">serverOptions</span><span class="p">.</span><span class="n">Listen</span><span class="p">(</span><span class="n">IPAddress</span><span class="p">.</span><span class="n">Any</span><span class="p">,</span> <span class="m">5000</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="n">serverOptions</span><span class="p">.</span><span class="n">Listen</span><span class="p">(</span><span class="n">IPAddress</span><span class="p">.</span><span class="n">Any</span><span class="p">,</span> <span class="m">5001</span><span class="p">,</span> <span class="n">listenOptions</span> <span class="p">=&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">listenOptions</span><span class="p">.</span><span class="n">UseHttps</span><span class="p">(</span><span class="s">&#34;server.pfx&#34;</span><span class="p">,</span> <span class="s">&#34;test&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">        <span class="p">});</span>
+</span></span><span class="line"><span class="cl">    <span class="p">});</span>
+</span></span></code></pre></div><h4 id="resources">Resources:</h4>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/aspnet/core/fundamentals/servers/kestrel/endpoints?view=aspnetcore-7.0">Configure endpoints for the ASP.NET Core Kestrel web server</a></li>
+</ul>
+</div>
+    <div class="post__footer">
+      
+
+      
+    </div>
+
+    
+  </div>
+
+      </main>
+    </div><footer class="footer footer__base">
+  <ul
+    class="footer__list 
+      animated fadeInDown
+    "
+  >
+    <li class="footer__item">
+      &copy;
+      
+        Saeed Aghdam
+        2026
+      
+    </li>
+    
+  </ul>
+</footer>
+
+  
+  <script
+    type="text/javascript"
+    src="/js/medium-zoom.min.9531b4a2217a70c5a1fce89c1f81c9ebbdd586708fcd4130b417320c7230c8d6.js"
+    integrity="sha256-lTG0oiF6cMWh/OicH4HJ673VhnCPzUEwtBcyDHIwyNY="
+    crossorigin="anonymous"
+  ></script></body>
+</html>
